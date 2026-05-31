@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mose – Meine Lernseite für die Klassenarbeit</title>
+<style>
+  :root{
+    --sand:#f6e9c9; --sand2:#efe0b8; --sky:#bfe3f0; --nile:#3a7ca5;
+    --gold:#e0a106; --green:#3f9142; --red:#d1495b; --brown:#7a4f1d;
+    --ink:#2b2118;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:"Comic Sans MS","Trebuchet MS",Verdana,sans-serif;
+    margin:0; color:var(--ink);
+    background:linear-gradient(180deg,#bfe3f0 0%, #f6e9c9 30%);
+    line-height:1.55;
+  }
+  header{
+    text-align:center; padding:28px 16px 22px;
+    background:linear-gradient(180deg,#3a7ca5,#5fa8c9);
+    color:#fff; border-bottom:6px solid var(--gold);
+  }
+  header h1{margin:0; font-size:2.1em; text-shadow:2px 2px 0 #1d4d68;}
+  header p{margin:8px 0 0; font-size:1.1em;}
+  .wrap{max-width:880px; margin:0 auto; padding:18px 16px 60px;}
+  nav{
+    position:sticky; top:0; z-index:20; background:#fff8e7eb;
+    backdrop-filter:blur(3px);
+    border:3px solid var(--gold); border-radius:14px;
+    margin:16px auto; max-width:880px; padding:10px 12px;
+    display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+  }
+  nav a{
+    text-decoration:none; background:var(--nile); color:#fff;
+    padding:6px 12px; border-radius:20px; font-size:.92em; font-weight:bold;
+  }
+  nav a:hover{background:var(--gold);}
+  section{
+    background:#fffdf6; border:3px solid var(--sand2); border-radius:18px;
+    padding:20px 22px; margin:22px 0; box-shadow:0 4px 0 #d9c79c;
+  }
+  h2{
+    color:var(--brown); border-bottom:3px dashed var(--gold);
+    padding-bottom:6px; margin-top:0; font-size:1.5em;
+  }
+  h3{color:var(--nile); margin-bottom:6px;}
+  .story p{font-size:1.06em;}
+  .story .kap{
+    background:#f3ead2; border-left:6px solid var(--gold);
+    padding:12px 16px; border-radius:0 12px 12px 0; margin:14px 0;
+  }
+  .emoji{font-size:1.25em;}
+  .tip{
+    background:#eaf6ea; border:2px dashed var(--green); border-radius:12px;
+    padding:10px 14px; font-size:.95em; margin:10px 0;
+  }
+  .aufgabe{
+    background:#fbf6e7; border:2px solid var(--sand2);
+    border-radius:14px; padding:14px 16px; margin:16px 0;
+  }
+  .aufgabe h4{margin:0 0 6px; font-size:1.12em; color:var(--brown);}
+  .badge{
+    display:inline-block; background:var(--nile); color:#fff;
+    font-size:.75em; padding:2px 9px; border-radius:10px; margin-left:6px;
+    vertical-align:middle;
+  }
+  label.opt{
+    display:block; background:#fff; border:2px solid #ddd; border-radius:10px;
+    padding:8px 12px; margin:6px 0; cursor:pointer;
+  }
+  label.opt:hover{background:#fdf3d6;}
+  input[type=text]{
+    border:2px solid var(--nile); border-radius:8px; padding:4px 8px;
+    font-size:1em; font-family:inherit; min-width:120px;
+  }
+  select{
+    border:2px solid var(--nile); border-radius:8px; padding:4px 6px;
+    font-size:1em; font-family:inherit; background:#fff;
+  }
+  textarea{
+    width:100%; border:2px solid var(--nile); border-radius:10px;
+    padding:8px; font-family:inherit; font-size:1em; min-height:70px;
+  }
+  button{
+    font-family:inherit; font-weight:bold; cursor:pointer;
+    border:none; border-radius:12px; padding:8px 16px; font-size:1em;
+    background:var(--green); color:#fff; box-shadow:0 3px 0 #2c6e2f;
+    margin:8px 6px 4px 0;
+  }
+  button:active{transform:translateY(2px); box-shadow:0 1px 0 #2c6e2f;}
+  button.secondary{background:var(--nile); box-shadow:0 3px 0 #285874;}
+  button.solve{background:var(--gold); box-shadow:0 3px 0 #a87905; color:#3a2d10;}
+  .feedback{margin-top:8px; font-weight:bold; min-height:1.2em;}
+  .ok{color:var(--green);}
+  .no{color:var(--red);}
+  .loesung{
+    display:none; background:#eef6fb; border:2px solid var(--nile);
+    border-radius:10px; padding:10px 14px; margin-top:8px;
+  }
+  .plaglist, .gebotlist{list-style:none; padding:0;}
+  .plaglist li, .gebotlist li{
+    background:#fff; border:2px solid #e3d4a6; border-radius:10px;
+    padding:7px 10px; margin:6px 0; display:flex; align-items:center; gap:10px;
+  }
+  .num{
+    background:var(--gold); color:#3a2d10; font-weight:bold;
+    border-radius:50%; width:30px; height:30px; min-width:30px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  table.match{border-collapse:collapse; width:100%;}
+  table.match td{padding:6px 4px; vertical-align:middle;}
+  .left-item{
+    background:#fff; border:2px solid var(--sand2); border-radius:10px;
+    padding:7px 10px; font-weight:bold;
+  }
+  .scorebox{
+    text-align:center; font-size:1.3em; font-weight:bold;
+    background:#fff3cf; border:3px solid var(--gold); border-radius:14px;
+    padding:16px; margin-top:14px;
+  }
+  .star{font-size:1.6em;}
+  details{margin:8px 0; background:#f3ead2; border-radius:10px; padding:6px 12px;}
+  summary{cursor:pointer; font-weight:bold; color:var(--brown);}
+  footer{text-align:center; padding:20px; color:#7a6a45; font-size:.9em;}
+  .correct-opt{outline:3px solid var(--green);}
+  .wrong-opt{outline:3px solid var(--red);}
+  .progress{font-size:.85em; color:#7a6a45; text-align:right;}
+</style>
+</head>
+<body>
+<header>
+  <h1>📜 Mose – die große Geschichte 📜</h1>
+  <p>Meine Lernseite für die Klassenarbeit in Religion · 3. Klasse</p>
+</header>
+
+<nav>
+  <a href="#geschichte">Die Geschichte</a>
+  <a href="#uebungen">Übungen</a>
+  <a href="#plagen">10 Plagen</a>
+  <a href="#gebote">10 Gebote</a>
+  <a href="#test">Abschluss-Test ✏️</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ===================== GESCHICHTE ===================== -->
+<section id="geschichte" class="story">
+  <h2>1. Lies zuerst die Geschichte 📖</h2>
+  <p>Lies die Geschichte in Ruhe durch. Danach kannst du alles üben. Viel Erfolg! 🌟</p>
+
+  <div class="kap">
+    <h3>🧺 Das Baby im Körbchen</h3>
+    <p>Vor langer, langer Zeit lebte das Volk <b>Israel</b> im Land <b>Ägypten</b>.
+    Die Israeliten waren dort <b>Sklaven</b> und mussten sehr hart arbeiten.
+    Der König von Ägypten, der <b>Pharao</b>, behandelte sie schlecht.</p>
+    <p>In dieser Zeit wurde ein kleiner Junge geboren. Seine Mutter legte ihn in
+    ein <b>Binsenkörbchen</b> – das war für das Baby wie eine kleine <b>Wiege</b> –
+    und setzte es am Fluss aus, damit es gerettet wurde. Das Baby bekam den Namen
+    <b>Mose</b>.</p>
+  </div>
+
+  <div class="kap">
+    <h3>🏃 Mose muss fliehen</h3>
+    <p>Mose wurde groß. Eines Tages sah er, wie ein Ägypter einen Israeliten schlug.
+    Mose wurde so wütend, dass er den <b>Ägypter tötete</b>. Danach hatte er große
+    Angst und musste <b>fliehen</b>. Er lief weit weg in ein Land namens <b>Midian</b>.</p>
+  </div>
+
+  <div class="kap">
+    <h3>🔥 Der brennende Dornbusch</h3>
+    <p>In Midian hütete Mose Schafe. Da geschah etwas Wunderbares: Mose sah einen
+    <b>Dornbusch, der brannte</b> – aber er verbrannte nicht! Aus dem Busch sprach
+    <b>Gott</b> zu ihm. Gott gab Mose einen wichtigen <b>Auftrag</b>:
+    Mose soll das Volk Israel <b>aus Ägypten herausführen</b>, damit die Menschen
+    endlich <b>frei</b> sind. Sein Bruder <b>Aaron</b> soll ihm dabei helfen.</p>
+  </div>
+
+  <div class="kap">
+    <h3>🐸 Die zehn Plagen</h3>
+    <p>Mose und Aaron gingen zum Pharao und sagten: „Lass unser Volk ziehen!“
+    Doch der <b>Pharao hörte nicht</b> auf sie. Darum schickte Gott
+    <b>zehn Plagen</b> über Ägypten. Erst nach der letzten, schlimmsten Plage
+    durfte das Volk Israel endlich gehen.</p>
+  </div>
+
+  <div class="kap">
+    <h3>🌊 Durch das Rote Meer</h3>
+    <p>Die Israeliten zogen los. Doch am <b>Roten Meer</b> ging es nicht weiter –
+    und der Pharao schickte Soldaten hinterher! Da half Gott: Das Wasser teilte
+    sich, und das Volk konnte trockenen Fußes hindurchgehen. Als alle gerettet
+    waren, sang <b>Mirjam</b> für Gott ein fröhliches <b>Loblied</b> und tanzte vor Freude.</p>
+  </div>
+
+  <div class="kap">
+    <h3>🍞 Hilfe in der Wüste</h3>
+    <p>Der Weg führte durch die <b>Wüste</b>. Dort hatten die Menschen Hunger.
+    Gott half ihnen: Er schickte <b>Fleisch von Wachteln</b> und jeden Morgen
+    <b>Brot</b>, das <b>Manna</b> genannt wurde.</p>
+  </div>
+
+  <div class="kap">
+    <h3>📜 Die zehn Gebote</h3>
+    <p>Schließlich kamen sie zum <b>Berg Sinai</b>. Mose stieg hinauf, und Gott
+    gab ihm dort die <b>Zehn Gebote</b>. Das sind zehn wichtige Regeln, wie die
+    Menschen gut mit Gott und miteinander leben sollen.</p>
+  </div>
+
+  <div class="tip">💡 <b>Tipp:</b> Schau dir die 10 Plagen und die 10 Gebote weiter
+  unten ganz genau an – die kommen bestimmt in der Arbeit dran!</div>
+</section>
+
+<!-- ===================== ÜBUNGEN ===================== -->
+<section id="uebungen">
+  <h2>2. Übungen – jetzt bist du dran! ✍️</h2>
+
+  <!-- A: Lückentext -->
+  <div class="aufgabe">
+    <h4>Aufgabe 1: Lückentext <span class="badge">Lücken füllen</span></h4>
+    <p>Wähle für jede Lücke das richtige Wort aus.</p>
+    <p>
+      Das Volk Israel lebte als
+      <select data-a="Sklaven"><option value="">– wähle –</option><option>Könige</option><option>Sklaven</option><option>Bauern</option></select>
+      in Ägypten. Das Baby Mose wurde in einem
+      <select data-a="Binsenkörbchen"><option value="">– wähle –</option><option>Binsenkörbchen</option><option>Boot</option><option>Bett</option></select>
+      ausgesetzt. Später floh Mose nach
+      <select data-a="Midian"><option value="">– wähle –</option><option>Rom</option><option>Midian</option><option>Berlin</option></select>.
+      Dort sprach Gott aus einem brennenden
+      <select data-a="Dornbusch"><option value="">– wähle –</option><option>Haus</option><option>Baum</option><option>Dornbusch</option></select>
+      zu ihm. Mose soll das Volk aus
+      <select data-a="Ägypten"><option value="">– wähle –</option><option>Ägypten</option><option>Afrika</option><option>Asien</option></select>
+      herausführen. Sein Bruder
+      <select data-a="Aaron"><option value="">– wähle –</option><option>Jakob</option><option>Aaron</option><option>David</option></select>
+      hilft ihm dabei.
+    </p>
+    <button onclick="checkSelects(this)">Prüfen ✅</button>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- B: Multiple Choice ankreuzen -->
+  <div class="aufgabe" data-mc>
+    <h4>Aufgabe 2: Kreuze die richtige Antwort an <span class="badge">Ankreuzen</span></h4>
+    <p><b>Warum musste Mose aus Ägypten fliehen?</b></p>
+    <label class="opt"><input type="radio" name="q_flieh"> Weil er kein Geld hatte.</label>
+    <label class="opt"><input type="radio" name="q_flieh" data-correct> Weil er einen Ägypter getötet hat.</label>
+    <label class="opt"><input type="radio" name="q_flieh"> Weil er nicht arbeiten wollte.</label>
+    <button onclick="checkMC(this,'q_flieh')">Prüfen ✅</button>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- C: Wahr / Falsch -->
+  <div class="aufgabe">
+    <h4>Aufgabe 3: Richtig oder Falsch? <span class="badge">Wahr/Falsch</span></h4>
+    <table style="width:100%">
+      <tr><td>Die Israeliten wollten frei sein.</td>
+        <td><select data-a="R"><option value="">?</option><option value="R">Richtig</option><option value="F">Falsch</option></select></td></tr>
+      <tr><td>Der Pharao hörte sofort auf Mose und Aaron.</td>
+        <td><select data-a="F"><option value="">?</option><option value="R">Richtig</option><option value="F">Falsch</option></select></td></tr>
+      <tr><td>Mirjam stimmt nach dem Roten Meer ein Loblied an.</td>
+        <td><select data-a="R"><option value="">?</option><option value="R">Richtig</option><option value="F">Falsch</option></select></td></tr>
+      <tr><td>In der Wüste schickt Gott Wachteln und Manna.</td>
+        <td><select data-a="R"><option value="">?</option><option value="R">Richtig</option><option value="F">Falsch</option></select></td></tr>
+      <tr><td>Mose bekommt die Gebote auf dem Berg Sinai.</td>
+        <td><select data-a="R"><option value="">?</option><option value="R">Richtig</option><option value="F">Falsch</option></select></td></tr>
+    </table>
+    <button onclick="checkSelects(this)">Prüfen ✅</button>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- D: Verbinden / Zuordnen -->
+  <div class="aufgabe">
+    <h4>Aufgabe 4: Verbinden – was gehört zusammen? <span class="badge">Zuordnen</span></h4>
+    <p>Wähle rechts das passende Wort aus.</p>
+    <table class="match">
+      <tr><td><span class="left-item">Binsenkörbchen</span></td><td>➜</td>
+        <td><select data-a="1"><option value="">– wähle –</option>
+          <option value="1">Moses Wiege</option><option value="2">der König von Ägypten</option>
+          <option value="3">Moses Bruder</option><option value="4">der Berg der Gebote</option>
+          <option value="5">Loblied am Roten Meer</option></select></td></tr>
+      <tr><td><span class="left-item">Pharao</span></td><td>➜</td>
+        <td><select data-a="2"><option value="">– wähle –</option>
+          <option value="1">Moses Wiege</option><option value="2">der König von Ägypten</option>
+          <option value="3">Moses Bruder</option><option value="4">der Berg der Gebote</option>
+          <option value="5">Loblied am Roten Meer</option></select></td></tr>
+      <tr><td><span class="left-item">Aaron</span></td><td>➜</td>
+        <td><select data-a="3"><option value="">– wähle –</option>
+          <option value="1">Moses Wiege</option><option value="2">der König von Ägypten</option>
+          <option value="3">Moses Bruder</option><option value="4">der Berg der Gebote</option>
+          <option value="5">Loblied am Roten Meer</option></select></td></tr>
+      <tr><td><span class="left-item">Sinai</span></td><td>➜</td>
+        <td><select data-a="4"><option value="">– wähle –</option>
+          <option value="1">Moses Wiege</option><option value="2">der König von Ägypten</option>
+          <option value="3">Moses Bruder</option><option value="4">der Berg der Gebote</option>
+          <option value="5">Loblied am Roten Meer</option></select></td></tr>
+      <tr><td><span class="left-item">Mirjam</span></td><td>➜</td>
+        <td><select data-a="5"><option value="">– wähle –</option>
+          <option value="1">Moses Wiege</option><option value="2">der König von Ägypten</option>
+          <option value="3">Moses Bruder</option><option value="4">der Berg der Gebote</option>
+          <option value="5">Loblied am Roten Meer</option></select></td></tr>
+    </table>
+    <button onclick="checkSelects(this)">Prüfen ✅</button>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- E: Reihenfolge -->
+  <div class="aufgabe">
+    <h4>Aufgabe 5: Bringe die Geschichte in die richtige Reihenfolge <span class="badge">Reihenfolge</span></h4>
+    <p>Schreibe die Zahlen 1 bis 6 in die Kästchen (1 = passiert zuerst).</p>
+    <table style="width:100%">
+      <tr><td><select data-a="1"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td>
+          <td>Mose wird als Baby im Binsenkörbchen ausgesetzt.</td></tr>
+      <tr><td><select data-a="2"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td>
+          <td>Mose begegnet Gott im brennenden Dornbusch.</td></tr>
+      <tr><td><select data-a="3"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td>
+          <td>Gott schickt die zehn Plagen über Ägypten.</td></tr>
+      <tr><td><select data-a="4"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td>
+          <td>Das Volk geht durch das Rote Meer.</td></tr>
+      <tr><td><select data-a="5"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td>
+          <td>In der Wüste schickt Gott Wachteln und Manna.</td></tr>
+      <tr><td><select data-a="6"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td>
+          <td>Mose bekommt auf dem Berg Sinai die zehn Gebote.</td></tr>
+    </table>
+    <button onclick="checkSelects(this)">Prüfen ✅</button>
+    <div class="feedback"></div>
+  </div>
+
+  <!-- F: Offene Fragen -->
+  <div class="aufgabe">
+    <h4>Aufgabe 6: Offene Fragen – schreibe in ganzen Sätzen <span class="badge">Frei schreiben</span></h4>
+    <p>Schreibe deine Antwort auf. Klicke danach auf „Musterlösung“, um zu vergleichen.</p>
+
+    <p><b>a) Warum waren die Israeliten unglücklich in Ägypten?</b></p>
+    <textarea placeholder="Schreibe hier..."></textarea>
+    <button class="solve" onclick="toggleSolve(this)">Musterlösung anzeigen 🔎</button>
+    <div class="loesung">Die Israeliten waren Sklaven. Sie mussten hart arbeiten und wollten frei sein.</div>
+
+    <p style="margin-top:14px"><b>b) Welchen Auftrag bekommt Mose von Gott am Dornbusch?</b></p>
+    <textarea placeholder="Schreibe hier..."></textarea>
+    <button class="solve" onclick="toggleSolve(this)">Musterlösung anzeigen 🔎</button>
+    <div class="loesung">Mose soll das Volk Israel aus Ägypten herausführen, damit es frei wird. Sein Bruder Aaron hilft ihm.</div>
+
+    <p style="margin-top:14px"><b>c) Wie hilft Gott dem Volk in der Wüste?</b></p>
+    <textarea placeholder="Schreibe hier..."></textarea>
+    <button class="solve" onclick="toggleSolve(this)">Musterlösung anzeigen 🔎</button>
+    <div class="loesung">Gott schickt Fleisch von Wachteln und Brot, das Manna heißt.</div>
+  </div>
+
+</section>
+
+<!-- ===================== 10 PLAGEN ===================== -->
+<section id="plagen">
+  <h2>3. Die zehn Plagen 🐸🩸🦗</h2>
+  <p>Das sind die zehn Plagen, die Gott über Ägypten schickte, weil der Pharao
+  das Volk nicht ziehen ließ:</p>
+  <ul class="plaglist">
+    <li><span class="num">1</span> Das Wasser wird zu <b>Blut</b> 🩸</li>
+    <li><span class="num">2</span> <b>Frösche</b> 🐸</li>
+    <li><span class="num">3</span> <b>Stechmücken</b> 🦟</li>
+    <li><span class="num">4</span> <b>Stechfliegen</b> 🪰</li>
+    <li><span class="num">5</span> Die <b>Tiere sterben</b> 🐄</li>
+    <li><span class="num">6</span> Die <b>Menschen werden krank</b> 🤒</li>
+    <li><span class="num">7</span> <b>Unwetter mit Hagel</b> ⛈️</li>
+    <li><span class="num">8</span> <b>Heuschrecken</b> 🦗</li>
+    <li><span class="num">9</span> Drei Tage <b>Dunkelheit</b> 🌑</li>
+    <li><span class="num">10</span> In jeder ägyptischen Familie stirbt der <b>älteste Sohn</b> 💔</li>
+  </ul>
+
+  <div class="aufgabe" data-mc>
+    <h4>Plagen-Aufgabe A: Welche Plage war die letzte und schlimmste? <span class="badge">Ankreuzen</span></h4>
+    <label class="opt"><input type="radio" name="q_letzte"> Es kamen Frösche.</label>
+    <label class="opt"><input type="radio" name="q_letzte"> Drei Tage Dunkelheit.</label>
+    <label class="opt"><input type="radio" name="q_letzte" data-correct> In jeder ägyptischen Familie starb der älteste Sohn.</label>
+    <button onclick="checkMC(this,'q_letzte')">Prüfen ✅</button>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="aufgabe">
+    <h4>Plagen-Aufgabe B: Welche davon waren echte Plagen? <span class="badge">Alle richtigen ankreuzen</span></h4>
+    <p>Kreuze nur die Dinge an, die wirklich Plagen waren. Achtung, einige sind falsch!</p>
+    <label class="opt"><input type="checkbox" data-correct> Frösche</label>
+    <label class="opt"><input type="checkbox"> Erdbeben</label>
+    <label class="opt"><input type="checkbox" data-correct> Heuschrecken</label>
+    <label class="opt"><input type="checkbox" data-correct> Wasser wird zu Blut</label>
+    <label class="opt"><input type="checkbox"> Schneesturm</label>
+    <label class="opt"><input type="checkbox" data-correct> Drei Tage Dunkelheit</label>
+    <label class="opt"><input type="checkbox" data-correct> Stechmücken</label>
+    <label class="opt"><input type="checkbox"> Vulkanausbruch</label>
+    <button onclick="checkCheckboxes(this)">Prüfen ✅</button>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="aufgabe">
+    <h4>Plagen-Aufgabe C: Lückentext zu den Plagen <span class="badge">Lücken füllen</span></h4>
+    <p>Bei der ersten Plage wird das Wasser zu
+      <select data-a="Blut"><option value="">– wähle –</option><option>Eis</option><option>Blut</option><option>Wein</option></select>.
+      Es kamen auch springende
+      <select data-a="Frösche"><option value="">– wähle –</option><option>Frösche</option><option>Hunde</option><option>Vögel</option></select>
+      und hungrige
+      <select data-a="Heuschrecken"><option value="">– wähle –</option><option>Heuschrecken</option><option>Bienen</option><option>Fische</option></select>,
+      die alles auffraßen. Drei Tage lang war es ganz
+      <select data-a="dunkel"><option value="">– wähle –</option><option>hell</option><option>dunkel</option><option>kalt</option></select>.
+    </p>
+    <button onclick="checkSelects(this)">Prüfen ✅</button>
+    <div class="feedback"></div>
+  </div>
+
+  <details>
+    <summary>🧠 Merk-Trick: So kannst du dir die Plagen besser merken</summary>
+    <p>Viele Plagen sind <b>Tiere</b> (Frösche, Stechmücken, Stechfliegen, Heuschrecken)
+    oder <b>Wetter/Natur</b> (Wasser zu Blut, Hagel-Unwetter, Dunkelheit).
+    Dazu kommen <b>Krankheit</b> bei Tieren und Menschen. Die <b>letzte</b> Plage
+    ist die schlimmste: der älteste Sohn stirbt. Danach lässt der Pharao das Volk ziehen.</p>
+  </details>
+</section>
+
+<!-- ===================== 10 GEBOTE ===================== -->
+<section id="gebote">
+  <h2>4. Die zehn Gebote 📜</h2>
+  <p>Mose bekam von Gott auf dem Berg Sinai die zehn Gebote. Lies sie gut durch:</p>
+  <ul class="gebotlist">
+    <li><span class="num">1</span> Du sollst keine anderen Götter haben.</li>
+    <li><span class="num">2</span> Du sollst dir kein Bild von Gott machen.</li>
+    <li><span class="num">3</span> Du sollst den Namen Gottes nicht missbrauchen.</li>
+    <li><span class="num">4</span> Du sollst den Feiertag heiligen.</li>
+    <li><span class="num">5</span> Du sollst Vater und Mutter ehren.</li>
+    <li><span class="num">6</span> Du sollst nicht töten.</li>
+    <li><span class="num">7</span> Du sollst nicht die Ehe brechen.</li>
+    <li><span class="num">8</span> Du sollst nicht stehlen.</li>
+    <li><span class="num">9</span> Du sollst nicht lügen.</li>
+    <li><span class="num">10</span> Du sollst nicht neidisch sein auf das, was anderen gehört.</li>
+  </ul>
+
+  <div class="aufgabe">
+    <h4>Gebote-Aufgabe A: Lückentext <span class="badge">Lücken füllen</span></h4>
+    <p>Du sollst keine anderen
+      <select data-a="Götter"><option value="">– wähle –</option><option>Götter</option><option>Tiere</option><option>Freunde</option></select>
+      haben. — Du sollst Vater und
+      <select data-a="Mutter"><option value="">– wähle –</option><option>Mutter</option><option>Bruder</option><option>Lehrer</option></select>
+      ehren. — Du sollst nicht
+      <select data-a="stehlen"><option value="">– wähle –</option><option>schlafen</option><option>stehlen</option><option>spielen</option></select>. —
+      Du sollst nicht
+      <select data-a="lügen"><option value="">– wähle –</option><option>lachen</option><option>singen</option><option>lügen</option></select>. —
+      Du sollst den
+      <select data-a="Feiertag"><option value="">– wähle –</option><option>Feiertag</option><option>Geburtstag</option><option>Schultag</option></select>
+      heiligen.
+    </p>
+    <button onclick="checkSelects(this)">Prüfen ✅</button>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="aufgabe">
+    <h4>Gebote-Aufgabe B: Gebot oder kein Gebot? <span class="badge">Wahr/Falsch</span></h4>
+    <p>Steht das wirklich in den zehn Geboten?</p>
+    <table style="width:100%">
+      <tr><td>Du sollst nicht töten.</td>
+        <td><select data-a="R"><option value="">?</option><option value="R">Ja, ein Gebot</option><option value="F">Nein</option></select></td></tr>
+      <tr><td>Du sollst jeden Tag Süßigkeiten essen.</td>
+        <td><select data-a="F"><option value="">?</option><option value="R">Ja, ein Gebot</option><option value="F">Nein</option></select></td></tr>
+      <tr><td>Du sollst Vater und Mutter ehren.</td>
+        <td><select data-a="R"><option value="">?</option><option value="R">Ja, ein Gebot</option><option value="F">Nein</option></select></td></tr>
+      <tr><td>Du sollst nicht neidisch sein auf das, was anderen gehört.</td>
+        <td><select data-a="R"><option value="">?</option><option value="R">Ja, ein Gebot</option><option value="F">Nein</option></select></td></tr>
+      <tr><td>Du sollst immer der oder die Beste sein.</td>
+        <td><select data-a="F"><option value="">?</option><option value="R">Ja, ein Gebot</option><option value="F">Nein</option></select></td></tr>
+      <tr><td>Du sollst den Namen Gottes nicht missbrauchen.</td>
+        <td><select data-a="R"><option value="">?</option><option value="R">Ja, ein Gebot</option><option value="F">Nein</option></select></td></tr>
+    </table>
+    <button onclick="checkSelects(this)">Prüfen ✅</button>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="aufgabe">
+    <h4>Gebote-Aufgabe C: Verbinden <span class="badge">Zuordnen</span></h4>
+    <p>Welcher Anfang gehört zu welchem Ende? Wähle rechts aus.</p>
+    <table class="match">
+      <tr><td><span class="left-item">Du sollst dir kein …</span></td><td>➜</td>
+        <td><select data-a="1"><option value="">– wähle –</option>
+          <option value="1">… Bild von Gott machen.</option>
+          <option value="2">… die Ehe brechen.</option>
+          <option value="3">… Götter haben.</option>
+          <option value="4">… Feiertag heiligen.</option></select></td></tr>
+      <tr><td><span class="left-item">Du sollst nicht …</span></td><td>➜</td>
+        <td><select data-a="2"><option value="">– wähle –</option>
+          <option value="1">… Bild von Gott machen.</option>
+          <option value="2">… die Ehe brechen.</option>
+          <option value="3">… Götter haben.</option>
+          <option value="4">… Feiertag heiligen.</option></select></td></tr>
+      <tr><td><span class="left-item">Du sollst keine anderen …</span></td><td>➜</td>
+        <td><select data-a="3"><option value="">– wähle –</option>
+          <option value="1">… Bild von Gott machen.</option>
+          <option value="2">… die Ehe brechen.</option>
+          <option value="3">… Götter haben.</option>
+          <option value="4">… Feiertag heiligen.</option></select></td></tr>
+      <tr><td><span class="left-item">Du sollst den …</span></td><td>➜</td>
+        <td><select data-a="4"><option value="">– wähle –</option>
+          <option value="1">… Bild von Gott machen.</option>
+          <option value="2">… die Ehe brechen.</option>
+          <option value="3">… Götter haben.</option>
+          <option value="4">… Feiertag heiligen.</option></select></td></tr>
+    </table>
+    <button onclick="checkSelects(this)">Prüfen ✅</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== ABSCHLUSS-TEST ===================== -->
+<section id="test">
+  <h2>5. Abschluss-Test ✏️ (Ankreuzen)</h2>
+  <p>Jetzt kommt die Leistungskontrolle! Kreuze bei jeder Frage <b>eine</b> Antwort an.
+  Klicke ganz unten auf <b>„Test auswerten“</b>, um zu sehen, wie viele Punkte du hast. 🌟</p>
+
+  <div id="quiz"></div>
+
+  <button onclick="gradeQuiz()">📊 Test auswerten</button>
+  <button class="secondary" onclick="resetQuiz()">🔄 Nochmal versuchen</button>
+  <div id="result" class="scorebox" style="display:none"></div>
+</section>
+
+<footer>
+  Gute-Nacht-Lernseite für die Religion-Arbeit über Mose · Viel Glück morgen! 🍀
+</footer>
+
+</div>
+
+<script>
+/* ---------- Helfer für Auswahl-/Lückentext-Aufgaben ---------- */
+function checkSelects(btn){
+  const box = btn.closest('.aufgabe, section');
+  // nur die Selects vor diesem Button im selben .aufgabe
+  const container = btn.closest('.aufgabe');
+  const sels = container.querySelectorAll('select[data-a]');
+  let total=0, right=0, leer=false;
+  sels.forEach(s=>{
+    total++;
+    if(s.value==="") leer=true;
+    s.style.borderColor = '#3a7ca5';
+    if(s.value === s.dataset.a){ right++; s.style.background='#e7f6e7'; s.style.borderColor='#3f9142'; }
+    else { s.style.background='#fbe3e6'; s.style.borderColor='#d1495b'; }
+  });
+  const fb = container.querySelector('.feedback');
+  if(leer && right<total){
+    fb.className='feedback no';
+    fb.textContent='✋ Fülle bitte zuerst alle Felder aus. ('+right+' von '+total+' schon richtig)';
+    return;
+  }
+  if(right===total){
+    fb.className='feedback ok';
+    fb.textContent='🎉 Super! Alles richtig ('+right+'/'+total+')!';
+  } else {
+    fb.className='feedback no';
+    fb.textContent='Fast! Richtig: '+right+' von '+total+'. Die roten Felder noch einmal versuchen. 💪';
+  }
+}
+
+/* ---------- Multiple Choice (eine richtige) ---------- */
+function checkMC(btn, name){
+  const container = btn.closest('.aufgabe');
+  const chosen = container.querySelector('input[name="'+name+'"]:checked');
+  const fb = container.querySelector('.feedback');
+  if(!chosen){ fb.className='feedback no'; fb.textContent='✋ Bitte kreuze zuerst etwas an.'; return; }
+  // Markierungen zurücksetzen
+  container.querySelectorAll('label.opt').forEach(l=>l.classList.remove('correct-opt','wrong-opt'));
+  const correct = container.querySelector('input[data-correct]');
+  correct.closest('label').classList.add('correct-opt');
+  if(chosen.hasAttribute('data-correct')){
+    fb.className='feedback ok'; fb.textContent='🎉 Richtig! Klasse gemacht!';
+  } else {
+    chosen.closest('label').classList.add('wrong-opt');
+    fb.className='feedback no'; fb.textContent='Leider nicht. Die richtige Antwort ist grün markiert. 💡';
+  }
+}
+
+/* ---------- Checkbox-Aufgabe (mehrere richtige) ---------- */
+function checkCheckboxes(btn){
+  const container = btn.closest('.aufgabe');
+  const boxes = container.querySelectorAll('input[type=checkbox]');
+  let correct=true, anyChecked=false;
+  boxes.forEach(b=>{
+    const lbl=b.closest('label');
+    lbl.classList.remove('correct-opt','wrong-opt');
+    if(b.checked) anyChecked=true;
+    const soll=b.hasAttribute('data-correct');
+    if(b.checked && soll) lbl.classList.add('correct-opt');
+    if(b.checked && !soll){ lbl.classList.add('wrong-opt'); correct=false; }
+    if(!b.checked && soll) correct=false;
+  });
+  const fb = container.querySelector('.feedback');
+  if(!anyChecked){ fb.className='feedback no'; fb.textContent='✋ Kreuze die richtigen Plagen an.'; return; }
+  if(correct){ fb.className='feedback ok'; fb.textContent='🎉 Perfekt! Du hast genau die richtigen Plagen gefunden!'; }
+  else { fb.className='feedback no'; fb.textContent='Noch nicht ganz. Grün = richtig angekreuzt, Rot = das war keine Plage. 💪'; }
+}
+
+/* ---------- Musterlösung zeigen/verstecken ---------- */
+function toggleSolve(btn){
+  const sol = btn.nextElementSibling;
+  const open = sol.style.display==='block';
+  sol.style.display = open ? 'none':'block';
+  btn.textContent = open ? 'Musterlösung anzeigen 🔎' : 'Musterlösung verstecken 🙈';
+}
+
+/* ---------- Abschluss-Test (Quiz) ---------- */
+const QUIZ = [
+  {q:"Was waren die Israeliten in Ägypten?", o:["Sklaven","Könige","Bauern"], c:0},
+  {q:"Was wollten die Israeliten?", o:["Reich werden","Frei sein","In Ägypten bleiben"], c:1},
+  {q:"Was war das Binsenkörbchen für Mose?", o:["Ein Boot","Seine Wiege","Sein Spielzeug"], c:1},
+  {q:"Warum musste Mose fliehen?", o:["Er hatte Geld gestohlen","Er hatte einen Ägypter getötet","Er war krank"], c:1},
+  {q:"Wohin floh Mose?", o:["Nach Midian","Nach Rom","Nach Israel"], c:0},
+  {q:"Wie begegnet Mose Gott in Midian?", o:["Im Traum","In einem brennenden Dornbusch","Auf dem Meer"], c:1},
+  {q:"Welchen Auftrag bekommt Mose?", o:["Einen Tempel bauen","Das Volk aus Ägypten herausführen","König werden"], c:1},
+  {q:"Wer soll Mose helfen?", o:["Sein Bruder Aaron","Seine Schwester Mirjam","Der Pharao"], c:0},
+  {q:"Warum schickt Gott die 10 Plagen?", o:["Weil die Israeliten böse waren","Weil der Pharao nicht auf Mose hört","Weil es regnen sollte"], c:1},
+  {q:"Welche war die erste Plage?", o:["Heuschrecken","Wasser wird zu Blut","Dunkelheit"], c:1},
+  {q:"Welche war die letzte und schlimmste Plage?", o:["Frösche","Der älteste Sohn stirbt in jeder ägyptischen Familie","Stechmücken"], c:1},
+  {q:"Was macht Mirjam nach dem Roten Meer?", o:["Sie singt ein Loblied für Gott","Sie baut ein Haus","Sie geht zurück nach Ägypten"], c:0},
+  {q:"Womit hilft Gott in der Wüste?", o:["Mit Gold","Mit Wachteln (Fleisch) und Manna (Brot)","Mit Wasser aus dem Meer"], c:1},
+  {q:"Wo bekommt Mose die zehn Gebote?", o:["Am Roten Meer","Auf dem Berg Sinai","In Ägypten"], c:1},
+  {q:"Welcher Satz ist eines der zehn Gebote?", o:["Du sollst immer gewinnen","Du sollst nicht stehlen","Du sollst viel schlafen"], c:1},
+  {q:"Welcher Satz ist KEIN Gebot?", o:["Du sollst nicht lügen","Du sollst Vater und Mutter ehren","Du sollst jeden Tag fernsehen"], c:2},
+];
+
+function buildQuiz(){
+  const div=document.getElementById('quiz');
+  div.innerHTML='';
+  QUIZ.forEach((item,i)=>{
+    const a=document.createElement('div');
+    a.className='aufgabe';
+    let html='<h4>Frage '+(i+1)+': '+item.q+'</h4>';
+    item.o.forEach((opt,j)=>{
+      html+='<label class="opt"><input type="radio" name="qz'+i+'" value="'+j+'"> '+opt+'</label>';
+    });
+    a.innerHTML=html;
+    div.appendChild(a);
+  });
+}
+function gradeQuiz(){
+  let score=0, unanswered=0;
+  QUIZ.forEach((item,i)=>{
+    const chosen=document.querySelector('input[name="qz'+i+'"]:checked');
+    const labels=document.querySelectorAll('input[name="qz'+i+'"]');
+    labels.forEach(inp=>{
+      inp.closest('label').classList.remove('correct-opt','wrong-opt');
+      if(parseInt(inp.value)===item.c) inp.closest('label').classList.add('correct-opt');
+    });
+    if(!chosen){ unanswered++; return; }
+    if(parseInt(chosen.value)===item.c) score++;
+    else chosen.closest('label').classList.add('wrong-opt');
+  });
+  const res=document.getElementById('result');
+  res.style.display='block';
+  const total=QUIZ.length;
+  let stars='⭐'.repeat(Math.max(1,Math.round(score/total*5)));
+  let msg;
+  if(score===total) msg='🏆 WOW! Alles richtig! Du bist startklar für die Arbeit!';
+  else if(score>=total*0.8) msg='🎉 Richtig gut! Nur ein paar Kleinigkeiten noch üben.';
+  else if(score>=total*0.5) msg='💪 Guter Anfang! Lies die grünen Antworten und versuche es nochmal.';
+  else msg='📖 Lies die Geschichte oben noch einmal in Ruhe – dann klappt es bestimmt!';
+  let extra = unanswered>0 ? '<br><span style="font-size:.7em">('+unanswered+' Frage(n) ohne Antwort)</span>' : '';
+  res.innerHTML='<div class="star">'+stars+'</div>Du hast <b>'+score+' von '+total+'</b> richtig!'+extra+'<br>'+msg;
+  res.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function resetQuiz(){
+  buildQuiz();
+  document.getElementById('result').style.display='none';
+  document.getElementById('test').scrollIntoView({behavior:'smooth'});
+}
+buildQuiz();
+</script>
+</body>
+</html>
